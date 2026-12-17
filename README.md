@@ -1,67 +1,127 @@
-# Framequake
+![Framequake — Product films, directed in code.](docs/framequake.svg)
 
-**A Codex skill for cinematic product films.** Script each shot in JavaScript, render it on Apple Metal, and keep the project editable.
+<a name="中文上手"></a>
+**English**　/　[简体中文](README.zh-CN.md)　　[Install](#quick-start) · [Shot gallery](#shot-gallery) · [Compare cuts](#compare-cuts) · [Download skill](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/framequake-v1.0.0.zip)
 
-用代码做产品宣传片。从一句产品描述到分镜、动效、声音和 MP4，交付的工程可以逐镜修改、重新渲染。
-
-[**Download skill**](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/framequake-v1.0.0.zip)　/　[Quick start](#quick-start)　/　[中文上手](#中文上手)　/　[Shot breakdown · 镜头拆解](references/today-ai.md)
+**Give Codex a brief and screenshots. Get a product film and the code behind every shot.** Framequake animates your UI in JavaScript and renders locally on your Mac with Apple Metal. Change a line of copy or swap a screen while keeping the timing intact.
 
 ## Today AI · 把今天，留给你。
 
 https://github.com/user-attachments/assets/b2170629-fe5c-42d1-b781-442035c22811
 
-**60 seconds**　·　[4K / 60 fps](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/Today-AI-4K60.mp4)　·　[1080p / 60 fps](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/Today-AI-1080p60.mp4)　·　[Watch online](https://github.com/user-attachments/assets/b2170629-fe5c-42d1-b781-442035c22811)
+**60 seconds**　·　[4K / 60 fps](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/Today-AI-4K60.mp4)　·　[1080p / 60 fps](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/Today-AI-1080p60.mp4)　·　[Shot breakdown & credits](references/today-ai.md)
 
-A flight lands 42 minutes early. Can April still get her mother to a window table by sunset? Follow the two dots in the Today wordmark from the opening clock to the last postcard. Headphones recommended.
+A flight lands 42 minutes early. Can April still get her mother to a window table by sunset? At **00:32**, watch the airport clock give way to the flight path, then follow the light trail into the evening sky.
 
-这支独立概念片用 20 个定制镜头讲述母女相聚的一天。建议从 **00:32** 留意机场翻牌如何切入三维航线，再看光轨如何变成黄浦江的日落。[素材和音乐署名](references/today-ai.md#credits)
+This independent concept film uses custom shots, brand assets and an original score. The downloads above are finished films. The skill includes a separate **18.5-second, six-shot study** you can render locally with the same clock, waveform, tunnel and sunset shaders.
 
 ## Quick start
 
-Use a **Metal-capable Mac** with Xcode Command Line Tools, Node.js 22, Python 3 and [uv](https://github.com/astral-sh/uv). Tested on Apple Silicon. The first render downloads an isolated Python 3.13 environment and pinned dependencies, including FFmpeg, into the project's `work/` directory.
+Use a Metal-capable Mac with Xcode Command Line Tools, Node.js 22, Python 3 and [uv](https://github.com/astral-sh/uv). Tested on Apple Silicon. The first render downloads Python 3.13, FFmpeg and the other project dependencies.
 
-Install the skill in your Codex skills directory. Start a new session to use `$framequake`.
+Run this in your terminal or unpack the [skill ZIP](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/framequake-v1.0.0.zip) and place its `framequake` folder in `~/.codex/skills/`.
 
 ```bash
 git clone https://github.com/marvinsummer/framequake.git "${CODEX_HOME:-$HOME/.codex}/skills/framequake"
 ```
 
-> $framequake Make a 30-second launch film for my calendar app. Use the screens in ./media. Show a scheduling conflict, the one-tap fix, and an afternoon freed up. Deliver a 1080p video and editable project.
+Start a new Codex session and try this with your own screenshots.
 
-To run the renderer on its own, use a fresh project directory outside the skill.
+```text
+$framequake Make a 30-second launch film using the calendar screens in ./media.
+Open on two meetings booked at the same time. Show the one-tap fix.
+End on the free afternoon. Hold the logo for two seconds.
+Show me a preview, then deliver a 1080p MP4 and the editable project ZIP.
+```
+
+<details>
+<summary><strong>No footage yet? Render the six-shot study</strong></summary>
+
+Run this outside the skill directory. Pick a fresh folder name if `Launch` already exists.
 
 ```bash
 SK="${CODEX_HOME:-$HOME/.codex}/skills/framequake"
-python3 "$SK/scripts/new.py" ./Launch --cinematic --brand "ACME"
+python3 "$SK/scripts/new.py" ./Launch --cinematic
 cd Launch
 bash render.command preview
 open output/preview.mp4
 ```
 
-The included **18.5-second lighting study** renders six shots without brand assets. It shares shaders and motion techniques with the 60-second showcase. The full film uses custom shots, third-party artwork and a separate score. Its finished videos are hosted in [Releases](https://github.com/marvinsummer/framequake/releases/tag/v1.0.0).
+The preview is 960 × 540. Run `bash render.command render` for the study’s 1080p60 master. For 4K60, set `width` to `3840` and `fps` to `60` in `project.json` before rendering.
 
-## 中文上手
+</details>
 
-在支持 Metal 的 Mac 上准备 Xcode 命令行工具、Node.js 22、Python 3 和 uv。运行上方安装命令，或解压 [Skill 安装包](https://github.com/marvinsummer/framequake/releases/download/v1.0.0/framequake-v1.0.0.zip)，将其中的 `framequake` 文件夹放到 `~/.codex/skills/`。新开会话后可参考下面的提示词。
+## Shot gallery
 
-> $framequake 用我提供的产品截图做一支 30 秒发布片。先展示一次日程冲突，再演示一键改期。前半段用冷色和近景，最后切到空出来的下午。输出 1080p 成片和可修改工程。
+These nine loops come from the [product template](assets/studio/project.json) and the [cinematic study](assets/cinematic.json). Click a shot for its JavaScript or use its name in your prompt.
 
-**选择起点**　`--cinematic` 生成六镜练习。省略它可用五镜通用模板。已有素材可加 `--reference "/path/to/clip.mp4"` 或 `--audio "/path/to/music.m4a"`。另有独立的 `--study` 动效研究模式，见[工程指南](references/production.md)。
+<table>
+<tr>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L72"><img src="docs/shots/dial.webp" width="100%" alt="Clock"><br><code>dial</code></a> · Clock</td>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L81"><img src="docs/shots/signal.webp" width="100%" alt="Voice"><br><code>signal</code></a> · Voice</td>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L145"><img src="docs/shots/screen.webp" width="100%" alt="App window"><br><code>screen</code></a> · App window</td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L118"><img src="docs/shots/intro.webp" width="100%" alt="Opening"><br><code>intro</code></a> · Opening</td>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L128"><img src="docs/shots/stack.webp" width="100%" alt="Card stack"><br><code>stack</code></a> · Card stack</td>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L171"><img src="docs/shots/confirm.webp" width="100%" alt="Confirmation"><br><code>confirm</code></a> · Confirmation</td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L96"><img src="docs/shots/warp.webp" width="100%" alt="Light tunnel"><br><code>warp</code></a> · Light tunnel</td>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L108"><img src="docs/shots/dusk.webp" width="100%" alt="Sunset"><br><code>dusk</code></a> · Sunset</td>
+<td width="33%" align="center"><a href="assets/studio/src/film.js#L182"><img src="docs/shots/outro.webp" width="100%" alt="End card"><br><code>outro</code></a> · End card</td>
+</tr>
+</table>
 
-| Task · 操作 | From the project directory · 在生成的目录内执行 |
-| --- | --- |
-| 选择镜头、节奏和文案 | `project.json` |
-| 调整运动、图集、材质 | `src/film.js` · `src/art.py` · `src/pods.metal` |
-| 抽查切点前后 | `bash render.command stills --times 8.95,9.05,12.45,12.55` |
-| 低分辨率预览 | `bash render.command preview` |
-| 成片、总览图、解码检查 | `bash render.command render` → `output/film.mp4` |
-| 拆解和逐帧对照 | 有本地参考时依次运行 `bash render.command inspect` 和 `bash render.command compare`，打开 `compare.html` |
-| 打包交付 | `bash render.command pack` → `output/studio.zip` |
+```text
+$framequake Cut a 12-second spot for a voice assistant.
+Use dial for 2s, signal for the 4s request, screen for the 4s result,
+then outro for 2s. Set the accent to #77CFFF and use ./media/score.wav.
+```
 
-项目默认横版 16:9。制作 4K60 时将 `width` 改为 `3840`、`fps` 改为 `60`。打包会包含 `media/`，请先移除无关或不适合分享的文件。
+## Compare cuts
 
-[Skill instructions](SKILL.md) · [Production guide](references/production.md) · [Reference workflow](references/reference.md)
+Same motion, different copy. At **4.50 seconds**, the original Chinese preview is on the left. The new render on the right changes two lines in `signal`. Check how much room the English title leaves for the waveform.
+
+![Framequake comparison player showing the same frame with Chinese and English copy](docs/compare.png)
+
+<details>
+<summary><strong>Reproduce this edit and open the comparison player</strong></summary>
+
+First render the study preview above. Inside `Launch`, these commands save a reference copy, update the study’s `project.json` and render a new cut.
+
+```bash
+cp output/preview.mp4 reference/first-cut.mp4
+node <<'NODE'
+const fs = require('node:fs')
+const film = JSON.parse(fs.readFileSync('project.json', 'utf8'))
+const shot = film.shots.find(s => s.scene === 'signal')
+shot.title = 'A table for two'
+shot.detail = 'By the window, please.'
+fs.writeFileSync('project.json', JSON.stringify(film, null, 2) + '\n')
+NODE
+bash render.command render
+bash render.command compare --reference reference/first-cut.mp4
+open compare.html
+```
+
+Use Space to play or pause and the arrow keys to step through frames. Choose the middle tab for a draggable wipe. For an external reference, [align its timing](references/reference.md) before comparing.
+
+</details>
+
+## What you get
+
+| Task | Run inside the project | Output |
+| --- | --- | --- |
+| Review a rough cut | `bash render.command preview` | `output/preview.mp4` and a contact sheet |
+| Inspect a cut | `bash render.command stills --times 4.5,8.95,9.05` | Numbered PNGs in `output/` |
+| Render and verify the full video | `bash render.command render` | `output/film.mp4` and `output/film.jpg` |
+| Bundle source, assets and master | `bash render.command pack` | `output/studio.zip` |
+
+Review `media/` before sharing the archive. Edit timing, text, colors and audio in `project.json`, choreography in `src/film.js` and lighting in `src/pods.metal`. The templates use 16:9. Portrait layouts need changes to composition and projection.
+
+[Skill instructions](SKILL.md) · [Production & study mode (中文)](references/production.md) · [Reference workflow (中文)](references/reference.md) · [Releases](https://github.com/marvinsummer/framequake/releases)
 
 ## License & credits
 
-[MIT](LICENSE) for the software and documentation. Demo films, music and third-party brand assets are outside that grant. The Today AI film is an independent concept with fictional events, redrawn UI and an AI-generated portrait. [Full credits](references/today-ai.md#credits). The optional Grok Pods study independently reconstructs motion from Jaime Nistal’s Grok Bot × Tuyo Pods piece. Neither brand sponsors this project.
+[MIT](LICENSE) covers the software and documentation. The films, music and third-party brand assets retain their respective rights. The Today AI story is fictional, some UI was redrawn and the reunion portrait was AI-generated. [Full credits](references/today-ai.md#credits). The optional `--study` mode independently reconstructs motion from Jaime Nistal’s Grok Bot × Tuyo Pods piece. Neither brand sponsors this project.
