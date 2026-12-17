@@ -1,0 +1,51 @@
+{
+  "brand": "FRAMEQUAKE",
+  "accent": "A8DEFF",
+  "logo": "",
+  "audio": "synth",
+  "bpm": 120,
+  "fps": 60,
+  "width": 1920,
+  "samples": 3,
+  "shots": [
+    {
+      "scene": "dial",
+      "seconds": 2.5,
+      "title": "07:30",
+      "detail": "SHANGHAI   /   MON"
+    },
+    {
+      "scene": "signal",
+      "seconds": 3,
+      "title": "订个靠窗的位置",
+      "detail": "想带妈妈看日落"
+    },
+    {
+      "scene": "screen",
+      "seconds": 3.5,
+      "title": "今晚的安排",
+      "detail": "17:30  ·  上海外滩",
+      "items": [
+        "确认抵达时间",
+        "预订双人窗边座",
+        "设置出发提醒"
+      ]
+    },
+    {
+      "scene": "warp",
+      "seconds": 3.5
+    },
+    {
+      "scene": "dusk",
+      "seconds": 3.5,
+      "title": "17:30",
+      "detail": "赶上了日落。"
+    },
+    {
+      "scene": "outro",
+      "seconds": 2.5,
+      "title": "FRAMEQUAKE",
+      "detail": "A STUDY IN MOTION"
+    }
+  ]
+}

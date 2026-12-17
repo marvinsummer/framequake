@@ -1,0 +1,4 @@
+interface:
+  display_name: "Framequake"
+  short_description: "Script and render cinematic product films with Apple Metal"
+  default_prompt: "Use $framequake to turn my product brief into an editable launch film with a preview and final MP4."

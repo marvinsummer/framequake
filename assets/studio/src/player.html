@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@NAME@ · 镜头对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#55f9a2;--line:#2a302e}
+body{background:#0b0e0d;color:#f7f9f7;margin:auto;padding:3vh 4vw;font:14px -apple-system,BlinkMacSystemFont,sans-serif;max-width:2000px}
+header,nav,.controls,.foot,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(21px,2.6vw,40px);letter-spacing:-.05em;font-weight:580;margin:0}
+small,time,.code{font:12px ui-monospace,Menlo,monospace;color:#a5afaa}
+small{color:var(--accent);display:block;margin-bottom:10px;letter-spacing:.07em}
+nav{gap:4px;background:#181e1b;border-radius:10px;padding:4px}
+button,a{font:inherit;color:#b8c2bd;padding:9px 15px;background:transparent;cursor:pointer;border:0;border-radius:7px;text-decoration:none}
+button[aria-pressed=true],button:hover,a:hover{background:#303b35;color:#fff}
+main{margin:22px 0 16px;display:grid;gap:2px;position:relative;background:var(--line);border:1px solid var(--line);border-radius:13px;overflow:hidden;grid-template-columns:1fr 1fr}
+figure{margin:0;position:relative;background:#000}
+video{display:block;width:100%;aspect-ratio:16/9}
+figcaption{position:absolute;left:12px;top:12px;background:#0e1410ca;color:white;font-size:12px;padding:6px 10px;border-radius:6px;pointer-events:none}
+#right figcaption{left:auto;right:12px;color:var(--accent)}
+main.wipe,main.solo{margin:18px auto;display:block;max-width:min(100%,112vh)}
+.wipe #right{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+.solo #left{position:absolute;visibility:hidden}
+#splitter{display:none;position:absolute;inset:0;width:100%;z-index:2;touch-action:none;cursor:ew-resize}
+.wipe #splitter{display:block}
+#splitter:before{content:'';position:absolute;width:1px;left:var(--pos);height:100%;background:white;box-shadow:0 0 3px #000}
+#splitter:after{content:'‹ ›';position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:white;color:black;font-size:19px}
+input{width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
+.controls{margin:14px 0 24px}.controls div{display:flex;align-items:center;gap:6px}
+#play{background:var(--accent);color:#031d10;font-weight:620;padding-inline:26px}
+select{background:#191e1b;color:white;padding:7px;border:1px solid var(--line);border-radius:6px}
+time{font-size:14px;color:#ecefec}
+#cuts{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 24px}
+#cuts button{border:1px solid var(--line);font-size:13px;padding:8px 12px}
+#cuts button.active{border-color:#367253;color:var(--accent);background:#13281b}
+.foot{border-top:1px solid var(--line);padding-top:14px;color:#96a39b;font-size:13px;line-height:1.7}.foot a{padding:0;color:#c4cec7}
+@media(max-width:760px){main{grid-template-columns:1fr}.controls{gap:10px}.controls button{padding:7px}.code{display:none}figcaption{font-size:11px}}
+</style>
+<header><div><small>FILM STUDY　/　01　　 @HEIGHT@P · @FPS@ FPS</small><h1>@NAME@</h1></div><nav><button aria-pressed="true">并排对照</button><button>滑动对照</button><button>只看复刻</button></nav></header>
+<main style="--pos:50%">
+<figure id="left"><video id="ref" muted playsinline preload="auto" src="reference/edit.mp4"></video><figcaption>参考画面</figcaption></figure>
+<figure id="right"><video id="film" playsinline preload="auto" src="output/film.mp4"></video><figcaption>复刻 · Metal</figcaption></figure>
+<div id="splitter" aria-label="拖动比较"></div></main>
+<input id="scrub" type="range" min="0" max="@LAST@" value="0" aria-label="进度">
+<section class="controls"><div><button id="play">播放</button><button id="prev">‹ 上一帧</button><button id="next">下一帧 ›</button></div>
+<time></time><div><button id="sound">静音</button><select aria-label="播放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option></select></div></section>
+<div class="row"><b>跳转镜头</b><span class="code">空格 播放或暂停　　← → 逐帧　　@COUNT@ FRAMES</span></div>
+<div id="cuts"></div>
+<div class="foot"><span>两侧采用相同播放时间轴，声音来自右侧成片。暂停后可逐帧查看。</span><a href="output/film.mp4">打开复刻成片 ↗</a></div>
+<script>
+const $=x=>document.querySelector(x),A=$('#ref'),B=$('#film'),bar=$('#scrub'),play=$('#play'),split=$('#splitter'),main=$('main')
+const marks=@MARKS@
+const btns=marks.map(([i,t])=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>seek(i);$('#cuts').appendChild(b);return b})
+let frame=0
+function ui(i){frame=Math.min(@LAST@,Math.max(0,i));bar.value=frame;$('time').textContent=(frame/@FPS@).toFixed(2)+' / @LENGTH@ s　·　'+String(frame+1).padStart(3,'0')+' / @COUNT@';btns.forEach((b,k)=>b.classList.toggle('active',frame>=marks[k][0]&&frame<(marks[k+1]?.[0]||@COUNT@)))}
+function sync(){if(B.paused)return;ui(Math.floor(B.currentTime*@FPS@));if(Math.abs(A.currentTime-B.currentTime)>.054&&!A.seeking)A.currentTime=B.currentTime;requestAnimationFrame(sync)}
+function stop(){A.pause();B.pause();play.textContent='播放'}
+function seek(i){stop();ui(i);A.currentTime=B.currentTime=(frame+.1)/@FPS@}
+play.onclick=async()=>{if(!B.paused){seek(Math.floor(B.currentTime*@FPS@));return}if(frame>=@LAST@)seek(0);A.currentTime=B.currentTime;try{await Promise.all([A.play(),B.play()]);play.textContent='暂停';sync()}catch(e){stop();$('time').textContent='请确认视频文件与本页位于同一工程目录'}}
+B.onended=()=>{stop();ui(@LAST@)}
+bar.oninput=()=>seek(+bar.value)
+$('#prev').onclick=()=>seek(frame-1);$('#next').onclick=()=>seek(frame+1)
+$('select').onchange=e=>A.playbackRate=B.playbackRate=parseFloat(e.target.value)
+$('#sound').onclick=e=>{B.muted=!B.muted;e.target.textContent=B.muted?'开启声音':'静音'}
+const tabs=[...document.querySelectorAll('nav button')]
+tabs.forEach((b,i)=>b.onclick=()=>{main.className=['','wipe','solo'][i];tabs.forEach(x=>x.setAttribute('aria-pressed',x===b))})
+function slide(e){const r=split.getBoundingClientRect();main.style.setProperty('--pos',Math.max(0,Math.min(100,100*(e.clientX-r.left)/r.width))+'%')}
+split.onpointerdown=e=>{split.setPointerCapture(e.pointerId);slide(e)};split.onpointermove=e=>{if(split.hasPointerCapture(e.pointerId))slide(e)}
+document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;const cmd={Space:play,ArrowLeft:$('#prev'),ArrowRight:$('#next')}[e.code];if(cmd){e.preventDefault();cmd.click()}}
+ui(0)
+</script></html>

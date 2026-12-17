@@ -1,0 +1,17 @@
+{
+  "brand": "LUMEN",
+  "accent": "63F5BA",
+  "logo": "",
+  "audio": "synth",
+  "bpm": 120,
+  "fps": 30,
+  "width": 1920,
+  "samples": 6,
+  "shots": [
+    {"scene":"intro","seconds":2.5,"title":"从一句话","detail":"到一份提案"},
+    {"scene":"stack","seconds":3,"title":"整理素材","detail":"汇集项目上下文","items":["会议记录","产品截图","用户反馈"]},
+    {"scene":"screen","seconds":3.5,"title":"生成提纲","detail":"直接在页面里修改","image":"","items":["项目背景","核心方案","下一步"]},
+    {"scene":"confirm","seconds":2.5,"title":"分享给团队","detail":"提案已就绪"},
+    {"scene":"outro","seconds":2.5,"title":"LUMEN","detail":"从灵感到交付"}
+  ]
+}
